@@ -7,12 +7,17 @@ on:
       - "**.md"
       - ".nvmrc"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v3
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v2
         with:
           version: 8.7.4
@@ -22,7 +27,7 @@ jobs:
           node-version: "18.x"
           cache: 'pnpm'
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Build
         run: pnpm build
       - name: Test
